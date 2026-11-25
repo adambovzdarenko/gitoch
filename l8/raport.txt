@@ -1,0 +1,22 @@
+Laboratorium 8 - RSA i podpis cyfrowy
+Imię i nazwisko: Adam Bovzdarenko   Nr indeksu: 341931
+Język: Python 3 (cryptography)
+Repozytorium: https://github.com/adambovzdarenko/gitoch
+Commit: 
+
+Zadanie 1
+p = 1048601, q = 1398107, d = 1396416556673, (e*d) mod phi = 1
+Czas faktoryzacji: 0.087 s
+Tekst: Klucz RSA o długości 41 bitów rozkładasz na czynniki w ułamku sekundy. Bezpieczne RSA ma co najmniej 2048 bitów.
+Dla 2048 bitów dzielenie próbne wymagałoby ok. 2^1024 prób, co jest niewykonalne w ramach dzisiejszych technologii
+
+Zadanie 2
+faktura.txt BŁĄD, protokol.txt OK, regulamin.txt BŁĄD, umowa.txt OK
+Własny podpis (RSA 3072, PSS): przed zmianą OK, po zmianie 1 bajtu BŁĄD
+Poprawny podpis z kluczem z niezaufanego źródła nie potwierdza, kto jest autorem dokumentu (tylko że podpisał go właściciel tego klucza).
+
+Zadanie 3
+L paczka.bin = 256, L odpowiedz.bin = 384
+Pierwszy wiersz: Gratulacje, paczka odszyfrowana poprawnie.
+Zmieniony bajt kryptogramu: odrzucony (InvalidTag), ucięty plik: odrzucony
+AES szyfruje dane dowolnej długości szybko, a RSA-OAEP zaszyfruje tylko k-2*hLen-2 B (190 B dla 2048), więc RSA chroni tylko klucz AES.

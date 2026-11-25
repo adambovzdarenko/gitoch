@@ -4,7 +4,7 @@ Srodowisko: Docker (python:3.12-alpine, uzytkownik app, FS read-only), http://12
 Imie: Adam Bovzdarenko
 Indeks: 341931
 link do repo: https://github.com/adambovzdarenko/gitoch
-id commitu: 
+id commitu: 4944d84
 
 ZADANIE 1 - SQL Injection (wersja podatna)
 Podatne miejsce: app.py, /sekret - klucz sklejany z zapytaniem:
