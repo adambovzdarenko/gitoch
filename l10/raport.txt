@@ -1,0 +1,30 @@
+Laboratorium 10 - Szyfrowanie równoległe
+Imię i nazwisko: Adam Bovzdarenko  Nr indeksu: 341931
+Język: Python
+Repozytorium: https://github.com/adambovzdarenko/gitoch   Commit: 
+
+Zadanie 1 - ECB
+Porównanie równoległy/sekwencyjny: identyczne
+SHA-256: 393bf238029cfbf8
+Różne bloki: 32768 / 65536
+ECB szyfruje każdy blok niezależnie, więc porcje można liczyć osobno; 32768 różnych bloków ujawnia, że połowa bloków danych się powtarza.
+
+Zadanie 2 - CBC
+Porównanie równoległy/sekwencyjny: identyczne
+Długość: 1359846 B
+SHA-256: 829b2726e1c41c53
+Ostatni wiersz: Wiersz 16384: koniec pliku.
+Szyfrowanie C_i = E(P_i xor C_(i-1)) wymaga wyniku poprzedniego bloku, a przy deszyfrowaniu P_i = D(C_i) xor C_(i-1) cały szyfrogram jest znany, więc porcje są niezależne.
+
+Zadanie 3 - CTR
+Porównanie równoległy/sekwencyjny: identyczne
+SHA-256: 49a720d2ee1b6680
+Różne bloki: 65536 / 65536
+Pomiar: 8 MiB losowych danych, porcja 1 MiB, 4 rdzenie, mediana z 3
+
+Wariant        przetwarzanie        całość
+sekwencyjnie   0.0128 s (626.9 MiB/s)  -
+pula 1         0.0619 s (129.1 MiB/s)  0.0886 s (90.3 MiB/s)
+pula 4         0.0487 s (164.4 MiB/s)  0.0856 s (93.5 MiB/s)
+
+Równoległość opłaca się, gdy obliczenia na porcję są droższe od przesłania danych; tu AES jest szybszy niż kopiowanie danych między procesami i start puli, więc sekwencyjnie jest najszybciej.

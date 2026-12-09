@@ -1,0 +1,17 @@
+Zadanie 1 (ECB)
+  identyczne: True
+  SHA-256: 393bf238029cfbf8
+  rozne bloki: 32768 / 65536
+Zadanie 2 (CBC)
+  identyczne: True
+  dlugosc: 1359846
+  SHA-256: 829b2726e1c41c53
+  ostatni wiersz: Wiersz 16384: koniec pliku, słowo kontrolne RUBIN-2048.
+Zadanie 3 (CTR)
+  identyczne: True
+  SHA-256: 49a720d2ee1b6680
+  rozne bloki: 65536 / 65536
+Pomiar CTR 8 MiB, porcja 1048576 B, rdzenie: 4
+  sekwencyjnie: 0.0128 s, 626.9 MiB/s
+  pula 1: przetwarzanie 0.0619 s (129.1 MiB/s), calosc 0.0886 s (90.3 MiB/s)
+  pula 4: przetwarzanie 0.0487 s (164.4 MiB/s), calosc 0.0856 s (93.5 MiB/s)
